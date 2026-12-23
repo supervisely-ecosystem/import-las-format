@@ -8,7 +8,10 @@ import supervisely as sly
 from supervisely.io.fs import get_file_ext, get_file_name, get_file_name_with_ext
 
 import globals as g
-from safe_archive import extract_archive
+from safe_archive import extract_archive, guard_team_files_archives
+
+
+guard_team_files_archives()
 
 
 def las2pcd(input_path: str, output_path: str) -> None:
