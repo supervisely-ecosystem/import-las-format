@@ -8,6 +8,7 @@ import supervisely as sly
 from supervisely.io.fs import get_file_ext, get_file_name, get_file_name_with_ext
 
 import globals as g
+from safe_archive import extract_archive
 
 
 def las2pcd(input_path: str, output_path: str) -> None:
@@ -132,7 +133,8 @@ def import_las(api: sly.Api, task_id, context, state, app_logger):
     elif len(listdir) == 1 and sly.fs.is_archive(os.path.join(local_save_dir, listdir[0])):
         sly.logger.info("Single archive detected. Unpacking...")
         unpacked_dir = os.path.join(local_save_dir, sly.fs.get_file_name(listdir[0]))
-        sly.fs.unpack_archive(os.path.join(local_save_dir, listdir[0]), unpacked_dir)
+        extract_archive(os.path.join(local_save_dir, listdir[0]), unpacked_dir)
+        sly.fs.remove_junk_from_dir(unpacked_dir)
         sly.fs.silent_remove(os.path.join(local_save_dir, listdir[0]))
         local_save_dir = unpacked_dir
 
